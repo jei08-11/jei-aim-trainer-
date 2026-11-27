@@ -1,0 +1,24 @@
+{
+  "name": "JEI AIM TRAINER",
+  "short_name": "JEI AIM",
+  "description": "Entrenador de puntería para Blood Strike, Free Fire y juegos FPS móviles",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

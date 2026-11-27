@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="description" content="JEI AIM TRAINER - Entrenador de puntería para Blood Strike y Free Fire" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <title>JEI AIM TRAINER</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Pantalla de carga -->
+  <div id="loading-screen">
+    <div class="logo-container">
+      <div class="logo-text">JEI</div>
+      <div class="logo-sub">AIM TRAINER</div>
+    </div>
+    <div class="loading-bar"><div class="loading-fill"></div></div>
+  </div>
+
+  <!-- Menú principal -->
+  <div id="main-menu" class="screen hidden">
+    <div class="header">
+      <h1>JEI <span>AIM</span> TRAINER</h1>
+      <p class="subtitle">Blood Strike • Free Fire • FPS</p>
+    </div>
+
+    <div class="modes-grid">
+      <button class="mode-btn" data-mode="flick">
+        <div class="mode-icon">⚡</div>
+        <div class="mode-name">FLICK</div>
+        <div class="mode-desc">Movimientos rápidos</div>
+      </button>
+      <button class="mode-btn" data-mode="tracking">
+        <div class="mode-icon">🎯</div>
+        <div class="mode-name">TRACKING</div>
+        <div class="mode-desc">Seguimiento</div>
+      </button>
+      <button class="mode-btn" data-mode="reaction">
+        <div class="mode-icon">⏱</div>
+        <div class="mode-name">REACCIÓN</div>
+        <div class="mode-desc">Reflejos</div>
+      </button>
+      <button class="mode-btn" data-mode="precision">
+        <div class="mode-icon">🔍</div>
+        <div class="mode-name">PRECISIÓN</div>
+        <div class="mode-desc">Exactitud</div>
+      </button>
+      <button class="mode-btn" data-mode="gridshot">
+        <div class="mode-icon">▦</div>
+        <div class="mode-name">GRIDSHOT</div>
+        <div class="mode-desc">Múltiples objetivos</div>
+      </button>
+    </div>
+
+    <div class="bottom-bar">
+      <button id="btn-settings" class="icon-btn">⚙ Ajustes</button>
+      <button id="btn-stats" class="icon-btn">📊 Stats</button>
+    </div>
+  </div>
+
+  <!-- Pantalla de ajustes -->
+  <div id="settings-screen" class="screen hidden">
+    <div class="screen-header">
+      <button class="back-btn" data-back>←</button>
+      <h2>AJUSTES</h2>
+    </div>
+
+    <div class="settings-list">
+      <div class="setting-item">
+        <label>Sensibilidad</label>
+        <div class="slider-row">
+          <input type="range" id="sens-slider" min="0.3" max="2.5" step="0.05" value="1.0" />
+          <span id="sens-value">1.00</span>
+        </div>
+      </div>
+
+      <div class="setting-item">
+        <label>Tamaño de objetivos</label>
+        <div class="slider-row">
+          <input type="range" id="size-slider" min="0.5" max="2.0" step="0.1" value="1.0" />
+          <span id="size-value">1.0x</span>
+        </div>
+      </div>
+
+      <div class="setting-item">
+        <label>Velocidad de objetivos</label>
+        <div class="slider-row">
+          <input type="range" id="speed-slider" min="0.5" max="2.0" step="0.1" value="1.0" />
+          <span id="speed-value">1.0x</span>
+        </div>
+      </div>
+
+      <div class="setting-item">
+        <label>Duración de ronda (segundos)</label>
+        <div class="slider-row">
+          <input type="range" id="duration-slider" min="30" max="120" step="15" value="60" />
+          <span id="duration-value">60s</span>
+        </div>
+      </div>
+
+      <div class="setting-item">
+        <label>Mostrar cruz central</label>
+        <label class="switch">
+          <input type="checkbox" id="crosshair-toggle" checked />
+          <span class="slider-switch"></span>
+        </label>
+      </div>
+
+      <div class="setting-item">
+        <label>Vibración al acertar</label>
+        <label class="switch">
+          <input type="checkbox" id="haptic-toggle" checked />
+          <span class="slider-switch"></span>
+        </label>
+      </div>
+    </div>
+
+    <button id="btn-reset-settings" class="danger-btn">Restablecer ajustes</button>
+  </div>
+
+  <!-- Pantalla de estadísticas -->
+  <div id="stats-screen" class="screen hidden">
+    <div class="screen-header">
+      <button class="back-btn" data-back>←</button>
+      <h2>ESTADÍSTICAS</h2>
+    </div>
+
+    <div class="stats-summary">
+      <div class="stat-card">
+        <div class="stat-value" id="total-hits">0</div>
+        <div class="stat-label">Aciertos totales</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="best-accuracy">0%</div>
+        <div class="stat-label">Mejor precisión</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="best-score">0</div>
+        <div class="stat-label">Mejor puntuación</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="avg-reaction">—</div>
+        <div class="stat-label">Reacción media</div>
+      </div>
+    </div>
+
+    <h3 class="section-title">Historial reciente</h3>
+    <div id="history-list" class="history-list"></div>
+
+    <button id="btn-clear-stats" class="danger-btn">Borrar estadísticas</button>
+  </div>
+
+  <!-- Pantalla de juego -->
+  <div id="game-screen" class="screen hidden">
+    <canvas id="game-canvas"></canvas>
+
+    <div id="hud">
+      <div class="hud-left">
+        <div class="hud-item"><span id="hud-mode">FLICK</span></div>
+        <div class="hud-item">⏱ <span id="hud-time">60</span>s</div>
+      </div>
+      <div class="hud-center">
+        <div class="hud-score">SCORE <span id="hud-score">0</span></div>
+      </div>
+      <div class="hud-right">
+        <div class="hud-item">🎯 <span id="hud-hits">0</span>/<span id="hud-shots">0</span></div>
+        <div class="hud-item"><span id="hud-accuracy">100%</span></div>
+      </div>
+    </div>
+
+    <button id="btn-pause" class="pause-btn">❚❚</button>
+  </div>
+
+  <!-- Overlay de pausa / resultados -->
+  <div id="overlay" class="hidden">
+    <div class="overlay-box">
+      <h2 id="overlay-title">PAUSA</h2>
+      <div id="overlay-stats" class="overlay-stats"></div>
+      <div class="overlay-buttons">
+        <button id="btn-resume" class="primary-btn">Continuar</button>
+        <button id="btn-restart" class="primary-btn">Reiniciar</button>
+        <button id="btn-quit" class="secondary-btn">Menú</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
